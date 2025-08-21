@@ -1,0 +1,89 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
+
+
+class Weather {
+    String city;
+    String condition;
+    int temperature;
+    int humidity;
+
+    public Weather(String city, String condition, int temperature, int humidity) {
+        this.city = city;
+        this.condition = condition;
+        this.temperature = temperature;
+        this.humidity = humidity;
+    }
+
+    public void displayWeather() {
+        System.out.println("City: " + city);
+        System.out.println("Condition: " + condition);
+        System.out.println("Temperature: " + temperature + "°C");
+        System.out.println("Humidity: " + humidity + "%");
+        System.out.println("-----------------------------------");
+    }
+}
+
+
+public class Main{
+    private static final String[] CONDITIONS = {"Sunny", "Cloudy", "Rainy", "Windy", "Stormy", "Foggy"};
+    private static List<Weather> history = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+    private static Random random = new Random();
+
+
+    public static Weather generateWeather(String city) {
+        String condition = CONDITIONS[random.nextInt(CONDITIONS.length)];
+        int temperature = random.nextInt(40);   // 0–39°C
+        int humidity = 20 + random.nextInt(80); // 20–99%
+        return new Weather(city, condition, temperature, humidity);
+    }
+
+
+    public static void showMenu() {
+        System.out.println("\n=== WEATHER FORECAST SYSTEM ===");
+        System.out.println("1. Get Weather Forecast");
+        System.out.println("2. View Forecast History");
+        System.out.println("3. Exit");
+        System.out.print("Enter choice: ");
+    }
+
+    public static void main(String[] args) {
+        int choice;
+        do {
+            showMenu();
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter city name: ");
+                    String city = scanner.nextLine();
+                    Weather weather = generateWeather(city);
+                    weather.displayWeather();
+                    history.add(weather);
+                    break;
+
+                case 2:
+                    System.out.println("\n--- Forecast History ---");
+                    if (history.isEmpty()) {
+                        System.out.println("No records found!");
+                    } else {
+                        for (Weather w : history) {
+                            w.displayWeather();
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Exiting... Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        } while (choice != 3);
+    }
+}
